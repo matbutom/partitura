@@ -231,7 +231,9 @@ body.sin-controles #controles { display: none; }
 #modo { gap: 0; }
 #modo button + button { border-left: none; }
 
-button.texto {
+button.texto, a.texto {
+  display: inline-flex;
+  align-items: center;
   height: 28px;
   padding: 0 10px;
   border: 1px dashed var(--tenue);
@@ -242,7 +244,8 @@ button.texto {
   white-space: nowrap;
 }
 
-button.texto:hover { border-style: solid; }
+button.texto:hover, a.texto:hover { border-style: solid; }
+a.texto { text-decoration: none; }
 button.texto:disabled { color: var(--tenue); cursor: default; border-style: dashed; }
 button.texto.elegido { background: var(--tinta); color: var(--fondo); border-style: solid; border-color: var(--tinta); }
 

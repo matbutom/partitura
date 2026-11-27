@@ -4,6 +4,10 @@ Una obra sonora interactiva: objetos cotidianos —una piedra, un fósforo, un r
 
 Todo corre en el navegador, sin dependencias: la cámara es una simulación del disco, el análisis de imagen y la síntesis de sonido están escritos a mano en JavaScript.
 
+**En línea:** [partitura.mateoarce.cl](https://partitura.mateoarce.cl) · los sonidos figurativos, con sus fichas y espectrogramas: [partitura.mateoarce.cl/sonidos](https://partitura.mateoarce.cl/sonidos/)
+
+![El preset «Taller» en modo figurativo: cortacartón, dominós, cortahilachas, lápiz y reloj giran sobre el disco; a la derecha, lo que ve la cámara y sus perillas](docs/capturas/figurativo.jpg)
+
 ```
 python3 servidor.py          # abre http://localhost:8000
 ```
@@ -189,6 +193,8 @@ Las voces del navegador se calibraron sin escucharlas: cada una renderizada en N
 
 ### Abrirla
 
+En línea: [partitura.mateoarce.cl](https://partitura.mateoarce.cl), publicada con GitHub Pages desde la rama `main` (cada push a `main` la actualiza). En local:
+
 ```
 python3 servidor.py
 ```
@@ -253,6 +259,8 @@ Los presets son disposiciones de objetos ya puestas en el disco. En la caja de m
 | ♫ Orilla | Playa (2), Fuego y mar (1), Canon en figurativo (6) |
 | ♫ Cantos rodados | Cantera (6), Playa (3), Escala de dominós en figurativo (4) |
 
+![La sinfonía «Pentatónica a tres»: tres discos en caja de música —fósforos, dominós y una mesa de trabajo— girando a 6, 4 y 2 rpm](docs/capturas/sinfonia.jpg)
+
 En las sinfonías, algunas cajas de música pasan al modo figurativo: la cámara lee las mismas notas, así que la melodía queda intacta y cambia el instrumento.
 
 ### Presets propios
@@ -295,7 +303,9 @@ python3 -m venv .venv
 .venv/bin/python sonidos/generar.py
 ```
 
-`generar.py` escribe en `sonidos/salida/` cada variación como `.wav` y su espectrograma (frecuencia logarítmica de 50 Hz a 20 kHz, con la forma de onda encima), y arma `sonidos/index.html` para escucharlas: con el servidor andando, en `http://localhost:8000/sonidos/`.
+`generar.py` escribe en `sonidos/salida/` cada variación como `.wav` y su espectrograma (frecuencia logarítmica de 50 Hz a 20 kHz, con la forma de onda encima), y arma `sonidos/index.html` para escucharlas: con el servidor andando, en `http://localhost:8000/sonidos/`, o en línea en [partitura.mateoarce.cl/sonidos](https://partitura.mateoarce.cl/sonidos/). Desde la obra se llega con el botón **sonidos ↗**.
+
+![La página de escucha: la fila de dominós que cae (forma de onda y espectrograma) y la ficha de Schaeffer del lápiz](docs/capturas/sonidos.jpg)
 
 Los prototipos y el motor del navegador son dos implementaciones de las mismas recetas: el laboratorio sirve para diseñar y escuchar con calma; `figurativo.js` es la versión en tiempo real, conectada a la cámara.
 
@@ -316,6 +326,8 @@ assets/pruebas/       figuras de prueba, ocultas
 originales/           las fotos originales de cada objeto
 sonidos/objetos.py    prototipos de los sonidos figurativos, con sus fichas de Schaeffer
 sonidos/generar.py    genera los .wav, sus espectrogramas y la página de escucha
+docs/capturas/        capturas de la obra funcionando, para este README
+CNAME                 el dominio de GitHub Pages (partitura.mateoarce.cl)
 ```
 
 ---
