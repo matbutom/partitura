@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partitura</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="bandeja">
+    <div id="soltar" title="Agregar un objeto desde una foto: se recorta el fondo">+</div>
+    <input id="archivo" type="file" accept="image/*" multiple hidden>
+  </aside>
+
+  <main id="centro">
+    <div id="escenario"><div id="discos"></div></div>
+
+    <!-- Flechas para plegar los paneles; M pliega o despliega todo (modo músico) -->
+    <button class="plegar" data-panel="bandeja" type="button"><svg viewBox="0 0 10 10"><path d="M3.5 1.5 L7 5 L3.5 8.5"/></svg></button>
+    <button class="plegar" data-panel="lado" type="button"><svg viewBox="0 0 10 10"><path d="M3.5 1.5 L7 5 L3.5 8.5"/></svg></button>
+    <button class="plegar" data-panel="controles" type="button"><svg viewBox="0 0 10 10"><path d="M3.5 1.5 L7 5 L3.5 8.5"/></svg></button>
+    <button id="musico" type="button" title="Modo músico: oculta los paneles y deja solo los discos (M)">
+      <svg viewBox="0 0 12 12"><path d="M1 4.5 V1 H4.5 M7.5 1 H11 V4.5 M11 7.5 V11 H7.5 M4.5 11 H1 V7.5"/></svg>
+    </button>
+
+    <div id="controles">
+      <div class="fila">
+        <div id="velocidad">
+          <button id="pausa" type="button" title="Pausar (Espacio)">
+            <svg class="icono-pausa" viewBox="0 0 10 10" width="10" height="10"><rect x="1.5" y="1" width="2.5" height="8"/><rect x="6" y="1" width="2.5" height="8"/></svg>
+            <svg class="icono-girar" viewBox="0 0 10 10" width="10" height="10"><path d="M2 1 L9 5 L2 9 Z"/></svg>
+          </button>
+          <button id="menos" type="button" title="Más lento (↓)">−</button>
+          <span id="rpm"></span>
+          <button id="mas" type="button" title="Más rápido (↑)">+</button>
+        </div>
+        <div id="modo" class="grupo" title="Dron: cada objeto suena continuo mientras la cámara lo ve. Caja de música: cada objeto toca una nota al cruzar la línea de lectura. Figurativo: cada objeto suena a sí mismo (una piedra, un fósforo, un reloj…) y canta en la escala.">
+          <button type="button" data-modo="dron" class="texto elegido">dron</button>
+          <button type="button" data-modo="caja" class="texto">caja de música</button>
+          <button type="button" data-modo="figurativo" class="texto">figurativo</button>
+        </div>
+        <div class="grupo solo-caja">
+          <label>escala <select id="escala"></select></label>
+          <label>tónica <select id="tonica"></select></label>
+        </div>
+        <div class="grupo solo-fig">
+          <label title="0: cada objeto suena tal cual es (escucha causal). 1: el objeto se vuelve instrumento y canta sus notas.">afinación
+            <input id="afinacion" type="range" min="0" max="100" value="60"><span id="afinacionValor">60</span></label>
+        </div>
+      </div>
+      <div class="fila">
+        <div class="grupo">
+          <button id="otroDisco" type="button" class="texto" title="Agrega otro disco, con su propia velocidad, escala y objetos">+ disco</button>
+          <button id="sincronizar" type="button" class="texto" title="Vuelve todos los discos al inicio para que partan juntos">sincronizar</button>
+        </div>
+        <label>preset <select id="preset"></select></label>
+        <button id="guardar" type="button" class="texto" title="Guarda el disco actual como preset en este navegador (con varios discos, guarda la sinfonía)">guardar</button>
+        <button id="borrar" type="button" class="texto" title="Borra el preset propio elegido">borrar</button>
+        <button id="exportar" type="button" class="texto" title="Descarga el disco actual (o la sinfonía) como archivo .json">exportar</button>
+        <button id="importar" type="button" class="texto" title="Carga un preset desde un archivo .json">importar</button>
+        <input id="archivoPreset" type="file" accept=".json,application/json" hidden>
+        <button id="vaciar" type="button" class="texto" title="Quita todos los objetos del disco elegido">vaciar</button>
+        <span id="aviso"></span>
+      </div>
+    </div>
+  </main>
+
+  <section id="lado">
+    <canvas id="vista"></canvas>
+    <div id="ajustes"></div>
+    <canvas id="osc"></canvas>
+    <pre id="datos"></pre>
+  </section>
+
+  <!-- Objeto nuevo: se recorta el fondo de la foto y se le da su tamaño real -->
+  <dialog id="editor">
+    <div class="e-titulo">objeto nuevo</div>
+    <div class="e-cuerpo">
+      <figure>
+        <canvas id="eOriginal"></canvas>
+        <figcaption>la foto: lo cuadriculado es el fondo que se quita</figcaption>
+      </figure>
+      <figure>
+        <canvas id="eEscala"></canvas>
+        <figcaption>a escala, junto a otros objetos de la bandeja</figcaption>
+      </figure>
+    </div>
+    <div id="ePerillas"></div>
+    <div class="e-pie">
+      <label>nombre <input id="eNombre" type="text" spellcheck="false" autocomplete="off"></label>
+      <span id="eAviso"></span>
+      <button id="eCancelar" type="button" class="texto">cancelar</button>
+      <button id="eGuardar" type="button" class="texto elegido">guardar en la bandeja</button>
+    </div>
+  </dialog>
+
+  <script src="reglas.js"></script>
+  <script src="presets.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
